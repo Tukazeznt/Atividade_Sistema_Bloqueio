@@ -1,0 +1,56 @@
+<script>
+    // Base de dados com 10 usuários
+const usuarios = [
+  { login: "admin", senha: "1234" },
+  { login: "joao", senha: "senha1" },
+  { login: "maria", senha: "senha2" },
+  { login: "carlos", senha: "senha3" },
+  { login: "ana", senha: "senha4" },
+  { login: "pedro", senha: "senha5" },
+  { login: "lucas", senha: "senha6" },
+  { login: "fernanda", senha: "senha7" },
+  { login: "bruno", senha: "senha8" },
+  { login: "juliana", senha: "senha9" }
+];
+
+let tentativas = 3;
+let acessoLiberado = false;
+let cancelado = false;
+
+do {
+
+  let login = prompt("Digite seu login:");
+  if (login === null) {
+    cancelado = true;
+    break;
+  }
+
+  let senha = prompt("Digite sua senha:");
+  if (senha === null) {
+    cancelado = true;
+    break;
+  }
+
+  // Verificação no array
+  let usuarioEncontrado = usuarios.find(
+    usuario => usuario.login === login && usuario.senha === senha
+  );
+
+  if (usuarioEncontrado) {
+    acessoLiberado = true;
+    alert("✅ Acesso Liberado");
+  } else {
+    tentativas--;
+    
+    if (tentativas > 0) {
+      alert("❌ Login ou senha incorretos. Tentativas restantes: " + tentativas);
+    }
+  }
+
+} while (!acessoLiberado && tentativas > 0 && !cancelado);
+
+// Se acabou as tentativas
+if (!acessoLiberado && tentativas === 0) {
+  alert("🚫 SISTEMA BLOQUEADO - Procure o Suporte");
+}
+</script>
